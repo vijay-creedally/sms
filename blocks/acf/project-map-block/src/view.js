@@ -43,26 +43,26 @@ document.addEventListener("DOMContentLoaded", function () {
 			showTooltipOn: "marker",
 			regionStyle: {
 				initial: {
-					fill: "#EBE5F0",
+					fill: "#D9DBE3", // $rule-light
 				}
 			},
 			markerStyle: {
 				initial: {
 					r: 8,
-					fill: "rgba(38, 51, 116, 1)",
+					fill: "#14162B", // $navy
 					strokeWidth: 2,
-					stroke: "rgba(38, 51, 116, 1)",
+					stroke: "#14162B",
 					cursor: "pointer",
 				},
 				hover: {
 					stroke: "#FFF",
 					strokeWidth: 2,
-					fill: "rgba(212, 18, 29, 1)",
+					fill: "#D4121D", // $red
 					cursor: "pointer",
 				},
 			},
 			onMarkerTooltipShow(event, tooltip, index) {
-				tooltip.css({ position: 'absolute', 'display': 'block', backgroundColor: '#FFF', color: '#000', fontSize: '16px', fontWeight: '800', padding: '6px 14px', letterSpacing: '8px', boxShadow: '0 5px 10px rgba(172, 166, 184, 0.50)', });
+				tooltip.css({ position: 'absolute', 'display': 'block', backgroundColor: '#FFF', color: '#14162B', fontSize: '1rem', fontWeight: '700', padding: '0.375rem 0.875rem', letterSpacing: '0.06em', border: '0.0625rem solid #D9DBE3', borderRadius: '0', boxShadow: 'none', });
 				tooltip.text(markers[index].name.toUpperCase());
 			},
 			onMarkerClick(event, index) {

@@ -71,8 +71,7 @@ $country_project_lists = !empty( $country_projects['posts'])? $country_projects[
 	<div class="container">
 		<div class="row">
 			<div class="col-12 project-map-wrapper">
-				<?php  if(is_admin()) { echo "<h1>". esc_html__("Project map block", 'sms' ). "</h1"; } ?>
-				<div class="project-map" id="map-<?= rand(); ?>" data-map="<?= htmlspecialchars(json_encode($projects_data), ENT_QUOTES, 'UTF-8'); ?>" data-default-country-label="<?= $latest_project_country_label; ?>" data-default-country-code="<?= $latest_project_country_code; ?>"></div>
+				<?php  if(is_admin()) { echo "<h1>". esc_html__("Project map block", 'sms' ). "</h1>"; } ?>
 				<div class="project-details">
 					<?php 
 					if ( !empty($country_project_lists) ) {
@@ -103,6 +102,8 @@ $country_project_lists = !empty( $country_projects['posts'])? $country_projects[
 					}
 					?>
 				</div>
+				<?php // Map sits after the list: list on the left, map on the right ?>
+				<div class="project-map" id="map-<?= rand(); ?>" data-map="<?= htmlspecialchars(json_encode($projects_data), ENT_QUOTES, 'UTF-8'); ?>" data-default-country-label="<?= $latest_project_country_label; ?>" data-default-country-code="<?= $latest_project_country_code; ?>"></div>
 			</div>
 		</div>
 	</div>
