@@ -26,7 +26,7 @@ $link          = !empty($args['link'])          ?  $args['link']  : '#';
 
             <a href="<?php echo esc_url( $link ); ?>" class="project-list__link">
                 <?php echo esc_html__( 'Read', 'sms' ); ?>
-                <svg class="project-list__arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <img class="project-list__arrow" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/case-studies-arrow.svg' ); ?>" width="24" height="24" alt="" aria-hidden="true">
                 <span class="visually-hidden"><?php echo esc_html( $title ); ?></span>
             </a>
         </div>

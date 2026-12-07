@@ -159,10 +159,10 @@
   }
 
   &__arrow {
+    display: block;
     flex: 0 0 auto;
     width: 1.5rem;
     height: 1.5rem;
-    color: $red;
     transition: transform 0.8s ease;
   }
 

@@ -2,7 +2,7 @@
   position: sticky;
   bottom: 0;
   z-index: 10;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(0.625rem);
 
   &__continer {
     position: fixed;
@@ -42,14 +42,14 @@
     display: flex;
     width: 100%;
     justify-content: space-between;
-    border-top: 2px solid transparent;
-    border-bottom: 2px solid transparent;
+    border-top: 0.125rem solid transparent;
+    border-bottom: 0.125rem solid transparent;
     border-image: linear-gradient(90deg,
         rgba(204, 204, 204, 0) 10%,
         rgba(255, 255, 255, 0.1) 49.52%,
         rgba(204, 204, 204, 0) 90%);
     border-image-slice: 1;
-    padding: 30px 0 !important;
+    padding: 1.875rem 0 !important;
     // margin-top: 60px;
 
     @include media-up(lgx) {
@@ -202,7 +202,7 @@
       font-size: $p-font-size;
       font-style: normal;
       font-weight: 600;
-      line-height: 24px;
+      line-height: 1.5rem;
       letter-spacing: 0.07em;
       text-transform: uppercase;
       opacity: 0;
