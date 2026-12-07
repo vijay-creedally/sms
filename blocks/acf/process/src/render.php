@@ -40,14 +40,18 @@ $template = [
               $title = !empty( $process_card['title'] ) ? $process_card['title'] : '';
               $description = !empty( $process_card['description'] ) ? $process_card['description'] : '';
               $placement = !empty( $process_card['placement'] ) ? $process_card['placement'] : '';
+
+              // Handle both ACF return formats: array (with 'url' key) or plain URL string
+              $image_url = is_array( $image ) ? ( $image['url'] ?? '' ) : $image;
               ?>
               <div class="process__content <?php echo 'process__content-'.$placement; ?>" >
                 <div class="process__image">
-                  <?php if( !empty($image['url'])) ?>
-                  <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_html($title); ?>"/>
+                  <?php if ( ! empty( $image_url ) ) : ?>
+                    <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_html($title); ?>"/>
+                  <?php endif; ?>
                   <div class="process__info ani-fade ani-top">
-                  <h3 class="process__info-title"><?php echo esc_html($title); ?></h3>
-                  <p class="process__info-text"><?php echo esc_textarea($description); ?></p>
+                    <h3 class="process__info-title"><?php echo esc_html($title); ?></h3>
+                    <p class="process__info-text"><?php echo esc_textarea($description); ?></p>
                   </div>
                 </div>
               </div>

@@ -5,8 +5,15 @@
  * @param array $block The block settings and attributes.
  */
 
+$fit_image = get_field('fit_image');
+
+$classes = 'overview position-relative';
+if ( $fit_image ) {
+    $classes .= ' overview--fit-image';
+}
+
 $attrs = get_block_wrapper_attributes([
-    'class' => 'overview position-relative',
+    'class' => $classes,
 ]);
 
 $allowed_blocks = [
