@@ -25,23 +25,20 @@
 
     &__wrapper {
         position: relative;
-        // Clears the centred logo, which sits over the hero on tablets and phones
+        // Clears the header, which overlays the top of the hero.
+        // Phones/tablets: only the centred logo shows (menu is behind the toggle).
         padding-top: 11.875rem;
 
         @include media-up(lg) {
             padding-top: 14rem;
         }
 
-        @include respond-between(lgxx, xl) {
-            padding-top: 10rem;
-        }
-
-        @include respond-between(mxl, xxl) {
+        // From lgx the logo + inline menu stack to a fixed height at every width
+        // (menu ends ~20rem from the top). One clearance keeps the title ~2rem
+        // below it everywhere – incl. iPad Pro 13" (1032/1376px) – instead of the
+        // old per-range values that let the title run into the menu.
+        @include media-up(lgx) {
             padding-top: 15rem;
-        }
-
-        @include respond-between(mxxl, lxxl) {
-            padding-top: 13rem;
         }
 
         // Hairline 12-column grid behind the hero text
@@ -52,8 +49,8 @@
             bottom: -200vh;
             left: 0;
             right: 0;
-            background: repeating-linear-gradient(90deg, rgba($white, 0.07) 0 1px, transparent 1px 8.3333%);
-            border-right: 1px solid rgba($white, 0.07);
+            background: repeating-linear-gradient(90deg, rgba($white, 0.07) 0 0.0625rem, transparent 0.0625rem 8.3333%);
+            border-right: 0.0625rem solid rgba($white, 0.07);
             pointer-events: none;
             z-index: -1;
         }
@@ -156,15 +153,15 @@
             content: "";
             flex: 1;
             height: 0.75rem;
-            background: linear-gradient(rgba($white, 0.6), rgba($white, 0.6)) center / 100% 1px no-repeat;
+            background: linear-gradient(rgba($white, 0.6), rgba($white, 0.6)) center / 100% 0.0625rem no-repeat;
         }
 
         &::before {
-            border-left: 1px solid $white;
+            border-left: 0.0625rem solid $white;
         }
 
         &::after {
-            border-right: 1px solid $white;
+            border-right: 0.0625rem solid $white;
         }
     }
 

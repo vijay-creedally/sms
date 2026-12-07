@@ -80,13 +80,13 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border-top: 1px solid $rule;
+		border-top: 0.0625rem solid $rule;
 	}
 
 	li {
 		position: relative;
 		padding: 1.125rem 0 1.125rem 1.75rem;
-		border-bottom: 1px solid $rule;
+		border-bottom: 0.0625rem solid $rule;
 		text-align: left;
 		font-size: 1.0625rem;
 		font-weight: 400 !important;

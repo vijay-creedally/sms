@@ -9,19 +9,14 @@
         padding: 7.5rem 0;
     }
 
+    // Numbered section label: "03 — CERTIFICATIONS"
     &__title {
-        font-size: $h3-font-size;
-        line-height: 1.75rem;
-        padding-bottom: 2.5rem;
-        letter-spacing: 0.25rem;
-        text-transform: uppercase;
-        color: $grey-1;
-        margin: 0;
-        font-weight: 300;
+        @include section-label;
+        color: $text-primary !important;
+        margin-bottom: 2.5rem !important;
 
         @include media-up(lgx) {
-            padding-bottom: 5rem;
-            letter-spacing: 0.6875rem;
+            margin-bottom: 5rem !important;
         }
     }
 
@@ -41,9 +36,10 @@
     &__card {
         padding: 2.5rem 1.25rem 2.5rem 1.25rem;
         transition: all 0.3s ease;
-        border: 0.125rem solid $grey-6;
+        border: 1px solid $rule-light;
+        border-radius: 0;
         background: $white;
-        box-shadow: 0 40px 120px 0 rgba(0, 0, 0, 0.07);
+        box-shadow: none;
 
         @include media-up(lgx) {
             padding: 2.5rem;
@@ -51,18 +47,17 @@
 
         &-title {
             font-size: $h4-font-size;
-            font-weight: 600;
+            font-weight: 700;
             color: $grey-1;
             line-height: 1.4;
             margin: 0;
             padding-top: 1.25rem;
-            letter-spacing: 9px;
+            letter-spacing: 0.02em;
             padding-bottom: 1.25rem;
             text-transform: uppercase;
 
             @include media-up(lgx) {
                 padding-bottom: 1.25rem;
-                letter-spacing: 0.75rem;
             }
             @include media-down(md) {
                 padding-top: 0;
@@ -73,9 +68,9 @@
         &-description {
             font-size: $p-font-size;
             line-height: 1.5rem;
-            font-weight: 300;
+            font-weight: 400;
             color: $grey-1;
-            letter-spacing: 0.125rem;
+            letter-spacing: 0;
             margin: 0;
 
             @include media-up(lgx) {

@@ -17,18 +17,7 @@ $template = [
     ['core/heading', [
 		'level' => 3,
 		'content' => 'Heading',
-		'className' => 'certifications__title has-text-align-left ani-top ani-fade',
-        'style' => [
-            'color' => [
-                'text' => '#020007',
-            ],
-            'typography' => [
-                'fontWeight'    => '300',
-                'lineHeight'    => '1.4',
-                'letterSpacing' => '0.6875rem',
-                'textTransform' => 'uppercase',
-            ],
-        ]
+		'className' => 'certifications__title ani-top ani-fade',
 	]],
 ];
 ?>

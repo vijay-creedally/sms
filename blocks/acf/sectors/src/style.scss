@@ -101,17 +101,13 @@
   &__name {
     font-size: $h4-font-size;
     font-family: $font-raleway;
-    font-weight: 600;
+    font-weight: 700;
     color: $grey-1;
     line-height: 1.4;
-    letter-spacing: 0.5625rem;
+    letter-spacing: 0.02em;
     margin: 0;
 	word-wrap: break-word;
     text-transform: uppercase;
     transition: color 0.3s ease;
-
-    @include media-up(xl) {
-      letter-spacing: 0.75rem;
-    }
   }
 }
