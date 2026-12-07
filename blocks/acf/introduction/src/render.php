@@ -14,27 +14,20 @@ $allowed_blocks = ['core/heading', 'core/buttons'];
 $template = [
     ['core/heading', [
 		'level' => 3,
-        'textAlign'   => 'center',
-        'className' => 'ntroduction__text ani-top ani-fade',
+        'className' => 'introduction__text ani-top ani-fade',
     ]],
     ['core/buttons', [
-		'className' => 'is-content-justification-center ani-top ani-fade',
+		'className' => 'ani-top ani-fade',
 	], [
         ['core/button', [
-            'className' => 'is-style-outline introduction__button position-relative text-uppercase overflow-hidden d-inline-block',
-			'style' => [
-				'color' => ['text' => '#FFFFFF'],
-				'border' => ['radius' => '0px', 'width' => '0px', 'style' => 'none'],
-				'typography' => ['textTransform' => 'uppercase','lineHeight' => '1.5','letterSpacing' => '0.4rem', 'fontWeight' => '800'],
-				'spacing' => ['padding' => ['top' => '0px', 'right' => '0px', 'bottom' => '0px', 'left' => '0px']],
-			],
+            'className' => 'introduction__button position-relative text-uppercase',
         ]],
     ]],
 ];
 ?>
 
 <section <?= $attrs; ?>>
-    <div class="container text-center">
+    <div class="container">
         <div class="introduction__content position-relative z-1 py-7 mx-auto">
             <InnerBlocks 
                 allowedBlocks="<?php echo esc_attr(wp_json_encode($allowed_blocks)); ?>" 

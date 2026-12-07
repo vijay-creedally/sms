@@ -4,52 +4,7 @@
 .cta-panel {
     padding: 120px 0;
     overflow: hidden;
-
-    &__overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(170.02deg,
-                $grey-1 0%,
-                rgba($grey-1, 0.8) 100%);
-        z-index: 1;
-        opacity: 0.9;
-        height: 100%;
-        width: 100%;
-        @include media-down(md) {
-            opacity: 0.6;
-        }
-    }
-
-    &__video {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: auto;
-        overflow: hidden;
-        z-index: 0;
-
-         @include media-up(xl) {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: auto;
-            overflow: hidden;
-            z-index: 0;
-        }
-
-        video,
-		img {
-            width: 100%;
-            height: -webkit-fill-available;
-            object-fit: cover;
-            filter: brightness(0.5);
-
-             @include media-up(xl) {
-                height: 100%;
-            }
-
-        }
-    }
+    background: $navy-deep;
 
     & .container {
         position: relative;
@@ -73,8 +28,8 @@
 
         &--left {
             max-width: 33.5625rem;
-            border: 0.125rem solid $stroke;
-            background: $stroke;
+            border: 0.125rem solid $navy-panel;
+            background: $navy-panel;
             padding: 2.5rem 1.25rem;
             margin-left: 0;
 
@@ -87,38 +42,13 @@
                 padding: 2.5rem;
             }
 
-            &::after {
-              content: "";
-              position: absolute;
-              bottom: 0;
-              left: 1.375rem;
-              top: 100%;
-              width: 0;
-              height: 0;
-              border-style: solid;
-              border-color: $stroke transparent transparent transparent;
-              border-width: 4.125rem 4.4375rem 0 0;
-                        
-              @include media-up(sm) {
-                left: 1.375rem;
-                top: 100%;
-              }
-          
-              @include media-up(xl) {
-                bottom: -3.125rem;
-                left: 2.75rem;
-                top: auto;
-              }
-            }
-
         }
 
         &--right {
             max-width: 26.5rem;
             padding: 2.5rem 1.25rem;
-            background: rgba(21, 27, 58, 0.20);
-            box-shadow: 0 24px 34px 0 rgba(0, 0, 0, 0.93);
-            border: 0.0625rem solid #2f3135;
+            background: transparent;
+            border: 1px solid rgba($white, 0.2);
             margin: 0;
 
             @include media-up(xsl) {
@@ -155,8 +85,8 @@
         color: $white;
         line-height: 2.1875rem;
         margin: 0;
-        font-weight: 300;
-        letter-spacing: 0.125rem;
+        font-weight: 400;
+        letter-spacing: 0;
         color: $white;
         padding-bottom: 1.25rem;
     }
@@ -175,8 +105,8 @@
 
     &__icon {
         flex-shrink: 0;
-        border-radius: 0.3125rem;
-        background: $red-6 ;
+        border-radius: 0;
+        background: $red;
         padding: 0.625rem;
 
         img {
@@ -217,9 +147,9 @@
         font-family: $font-roboto;
         font-size: $p-font-size-sm;
         text-decoration: none;
-        font-weight: 300;
+        font-weight: 400;
         line-height: 1.5rem;
-        letter-spacing: 0.125rem;
+        letter-spacing: 0;
         border-bottom: 0.125rem solid transparent;
         transition: all 0.8s ease;
 
@@ -258,8 +188,8 @@
         color: $white;
         line-height: 1.75rem;
         margin: 0;
-        font-weight: 300;
-        letter-spacing: 0.125rem;
+        font-weight: 400;
+        letter-spacing: 0;
         color: $white;
         padding-bottom: 1.25rem;
     }
@@ -281,8 +211,8 @@
         color: $white;
         line-height: 1.75rem;
         margin: 0;
-        font-weight: 300;
-        letter-spacing: 0.125rem;
+        font-weight: 400;
+        letter-spacing: 0;
         font-style: normal;
         padding-bottom: 1.25rem;
     }

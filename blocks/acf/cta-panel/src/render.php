@@ -9,8 +9,6 @@
  * @param   int $post_id The post ID the block is rendering content against.
  */
 
-$cover_video = get_field('cover_video', $block['id']);
-
 $attrs = get_block_wrapper_attributes(['class' => 'cta-panel position-relative overflow-hidden']);
 
 $allowed_blocks = ['core/heading', 'core/paragraph', 'core/buttons','core/group'];
@@ -204,23 +202,6 @@ $template = [
 ?>
 
 <section <?= $attrs ?> >
-	<div class="cta-panel__overlay"></div>
-
-	<?php if ( !empty( $cover_video ) ) {
-		$video_type = get_file_type_from_url($cover_video);
-		?>
-		<div class="cta-panel__video">
-			<?php if( $video_type === 'video' ) { ?>
-				<video autoplay muted loop playsinline>
-					<source src="<?php echo esc_url($cover_video); ?>" type="video/mp4">
-					Your browser does not support the video tag.
-				</video>
-			<?php } else if( $video_type === 'image' ) { ?>
-				<img src="<?php echo esc_url($cover_video); ?>" class="" />
-			<?php } ?>
-		</div>
-	<?php } ?>
-
     <InnerBlocks
         allowedBlocks="<?php echo esc_attr(wp_json_encode($allowed_blocks)); ?>"
         template="<?php echo esc_attr(wp_json_encode($template)); ?>"

@@ -20,18 +20,18 @@ $template = [
 	['core/heading', [
 		'level' => 1,
 		'content' => 'Heading',
-		'className' => 'hero__title has-text-align-center ani-fade ani-top',
+		'className' => 'hero__title ani-fade ani-top',
 	]],
 	['core/paragraph', [
-		'content' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ac ante mollis, fermentum nunc in, ultricies nunc. Nullam ac ante mollis, fermentum nunc in, ultricies nunc. Nullam ac ante mollis, fermentum nunc in, ultricies nunc.',
-		'className' => 'hero__text has-text-align-center  ani-fade ani-top',
+		'placeholder' => 'Dimension line, e.g. Glasgow — UK-wide (leave empty to hide)',
+		'className' => 'hero__text ani-fade ani-top',
 	]],
 	['core/buttons', [
         'layout' => [
             'type' => 'flex',
-            'justifyContent' => 'center',
+            'justifyContent' => 'left',
 			'gap' => '20px',
-			'className' => 'hero__buttons is-layout-flex wp-block-buttons-is-layout-flex is-content-justification-center  ani-fade ani-top',
+			'className' => 'hero__buttons ani-fade ani-top',
         ],
     ], [
         ['core/button', [
@@ -55,7 +55,7 @@ $template = [
                 <source src="<?= esc_url($media_url); ?>" type="<?= esc_attr($media_type); ?>">
             </video>
         <?php else: ?>
-            <div class="hero__image" style="background-image: url('<?= esc_url($media_url); ?>'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
+            <div class="hero__image" style="background-image: url('<?= esc_url($media_url); ?>');"></div>
         <?php endif; ?>
     <?php endif; ?>
 	<?php if( $is_overlay ){ ?>

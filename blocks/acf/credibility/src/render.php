@@ -11,8 +11,13 @@
 $hide_top_curve = get_field('hide_top_curve', $block['id']);
 $hide_curve_class = !empty( $hide_top_curve ) ? 'hide-curve': '';
 
+// Figure indexes (A.01, A.02 …) are on unless explicitly switched off.
+// Blocks saved before these fields existed return null, which counts as "on".
+$show_figure_index = get_field('show_figure_index', $block['id']);
+$hide_index_class  = ( false === $show_figure_index || '0' === $show_figure_index ) ? 'credibility--no-index' : '';
+
 $attrs = get_block_wrapper_attributes([
-'class' => 'credibility position-relative w-100 ' . $hide_curve_class,
+'class' => trim( 'credibility position-relative w-100 ' . $hide_curve_class . ' ' . $hide_index_class ),
 ]);
 
 $allowed_blocks = ['core/heading', 'core/paragraph'];
@@ -20,49 +25,16 @@ $allowed_blocks = ['core/heading', 'core/paragraph'];
 $template = [
   ['core/heading', [
     'level' => 2,
-    'textAlign' => 'left',
     'className' => 'credibility__title ani-top ani-fade',
-    'style' => [
-      'color' => ['text' => '#000'],
-      'typography' => [
-        'textTransform' => 'uppercase',
-        'letterSpacing' => '0.6875rem',
-        'fontWeight'    => '300',
-        'lineHeight'	=> '1.7'
-      ],
-      'spacing' => [
-        'margin' => [
-          'top' => '0px',
-          'right' => '0px',
-          'bottom' => '0px',
-          'left' => '0px',
-        ],
-      ],
-    ],
   ]],
   ['core/paragraph', [
-    'align'   => 'left',
     'className' => 'credibility__text ani-top ani-fade',
-    'style' => [
-      'color' => ['text' => '#000'],
-      'typography' => [
-        'fontWeight'    => '300',
-      ],
-      'spacing' => [
-        'margin' => [
-          'top' => '0px',
-          'left' => '0px',
-          'bottom' => '0px',
-          'right' => '0px',
-        ],
-      ],
-    ],
   ]],
 ];
 ?>
 
 <section <?= $attrs; ?>>
-  <div class="container text-center">
+  <div class="container">
     <div class="credibility__wrapper position-relative z-1 mx-auto">
 
       <InnerBlocks
@@ -79,8 +51,10 @@ $template = [
             $preffix = get_sub_field('preffix') ? get_sub_field('preffix') : '';
             $suffix = get_sub_field('suffix') ? get_sub_field('suffix') : '';
             $label  = get_sub_field('label')  ? get_sub_field('label')  : '';
+            $show_index = get_sub_field('show_index');
+            $stat_class = ( false === $show_index || '0' === $show_index ) ? ' credibility__stat--no-index' : '';
             ?>
-            <div class="credibility__stat text-center">
+            <div class="credibility__stat<?php echo esc_attr( $stat_class ); ?>">
               <div class="credibility__value">
                 <?php if (!empty( $preffix )): ?>
                   <span class="credibility__prefix"><?php echo esc_html( $preffix ); ?></span>

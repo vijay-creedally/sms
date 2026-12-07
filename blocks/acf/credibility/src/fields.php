@@ -13,6 +13,10 @@ return register_extended_field_group([
     'fields' => [
         TrueFalse::make(__('Hide Top curve?', 'sms'))
 			->default(false),
+        TrueFalse::make(__('Show figure indexes', 'sms'), 'show_figure_index')
+            ->helperText(__('Shows the A.01, A.02 … label above each stat. Turn off to hide them all.', 'sms'))
+            ->default(true)
+            ->stylized(),
         Repeater::make('Stats', 'stats')
             ->fields([
                 Text::make('Value', 'value')
@@ -21,6 +25,10 @@ return register_extended_field_group([
                 Text::make('Suffix', 'suffix'),
                 Text::make('Label', 'label')
                     ->required(),
+                TrueFalse::make(__('Show figure index', 'sms'), 'show_index')
+                    ->helperText(__('Turn off to hide the A.0X label on this stat only.', 'sms'))
+                    ->default(true)
+                    ->stylized(),
             ])
             ->layout('block')
             ->button('Add Stat'),

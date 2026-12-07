@@ -36,7 +36,7 @@
 				{
 					"name": "Blue",
 					"slug": "blue",
-					"color": "#263374"
+					"color": "#14162B"
 				},
 				{
 					"name": "Red",
@@ -56,12 +56,12 @@
 				{
 					"name": "Patick Blue",
 					"slug": "patick-blue",
-					"color": "#263374"
+					"color": "#14162B"
 				},
 				{
 					"name": "Ultramarine Blue",
 					"slug": "ultramarine-blue",
-					"color": "#395AFF"
+					"color": "#14162B"
 				},
 				{
 					"name": "Picton Blue",
@@ -96,7 +96,7 @@
 				{
 					"name": "Sunset Orange",
 					"slug": "sunset-orange",
-					"color": "#FF555E"
+					"color": "#D4121D"
 				},
 				{
 					"name": "Deep Amethyst",

@@ -45,6 +45,19 @@ function sms_remove_version() {
 }
 
 /*
+* No srcset for SVGs. Safe SVG gives each SVG fake raster sizes (150w, 300w …)
+* that all point at the same file; browsers then scale small icons, such as the
+* 18px phone icon, down to a couple of pixels. A vector never needs a srcset.
+*/
+add_filter( 'wp_calculate_image_srcset', 'sms_disable_svg_srcset', 10, 3 );
+function sms_disable_svg_srcset( $sources, $size_array, $image_src ) {
+	if ( is_string( $image_src ) && 'svg' === strtolower( pathinfo( wp_parse_url( $image_src, PHP_URL_PATH ), PATHINFO_EXTENSION ) ) ) {
+		return false;
+	}
+	return $sources;
+}
+
+/*
 * Remove Attachment Archives
 */
 add_action('template_redirect', 'sms_disable_attachment_archives');

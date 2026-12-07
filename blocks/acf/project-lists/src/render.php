@@ -39,27 +39,9 @@ if( empty( $projects_lists ) ) {
 $allowed_blocks = ['core/heading'];
 
 $template = [
-    ['core/heading', [
-    'level'       => 2,
-    'className'   => 'project-list__title has-text-align-left ani-fade ani-top',
-    'style' => [
-      'color' => ['text' => '#fff'],
-      'border' => ['radius' => '0px', 'width' => '0px', 'style' => 'none'],
-      'typography' => [
-        'textTransform' => 'uppercase',
-        'lineHeight'    => '1.4',
-        'letterSpacing' => '0.6875rem',
-        'fontWeight'    => '300',
-      ],
-      'spacing' => [
-        'margin' => [
-          'top'    => '0px',
-          'right'  => '0px',
-          'bottom' => '0px',
-          'left'   => '0px',
-        ],
-      ],
-    ],
+  ['core/heading', [
+    'level'     => 2,
+    'className' => 'project-list__title ani-fade ani-top',
   ]],
 ];
 
