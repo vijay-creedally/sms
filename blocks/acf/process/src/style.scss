@@ -69,19 +69,11 @@
         }
     }
 
+    // Numbered section label: "01 — PROCESS"
     &__title {
-        color: $black;
-        font-weight: 300;
-        font-family: $font-raleway;
-        text-transform: uppercase;
-        line-height: 1.4;
-        letter-spacing: 0.6875rem;
-        margin: 0;
-        padding-bottom: 40px;
-
-         @include media-up(lg) {
-                padding-bottom: 5rem;
-            }
+        @include section-label;
+        color: $text-primary !important;
+        margin-bottom: 1rem !important; // space before the first image; beats saved block margins
     }
 
     &__image {
@@ -100,9 +92,10 @@
         & .process__info {
             position: absolute;
             transform: none;
-            border: 0.0625rem solid $warm-grey-4;
+            border: 0.0625rem solid $rule-light;
+            border-radius: 0;
             background: $surface-secondary;
-            box-shadow: 0 4px 0.75rem rgba(0, 0, 0, 0.1);
+            box-shadow: none;
             padding: 2.5rem;
             width: auto;
             max-width: 19.5625rem;
@@ -110,8 +103,6 @@
 
             @include media-up(md) {
                 background: rgba(255, 255, 255, 0.94);
-                border: 0.0625rem solid $warm-grey-4;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
                 padding: 2.5rem;
                 max-width: 33.75rem;
                 margin: 0;
@@ -137,9 +128,9 @@
                 font-family: $font-roboto;
                 font-size: $paragraph;
                 line-height: 1.5;
-                font-weight: 300;
+                font-weight: 400;
                 margin: 0;
-                letter-spacing: 0.125rem;
+                letter-spacing: 0;
                 line-height: 1.75;
             }
         }
