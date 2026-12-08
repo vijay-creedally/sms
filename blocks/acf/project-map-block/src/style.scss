@@ -1,11 +1,7 @@
 @import '../../../../assets/sass/base/variables';
 @import '../../../../assets/sass/base/mixins';
 
-// Project map block (Projects page): country project list left, world map right.
-// The list and the single-project card are also returned by the
-// fetch_project_details AJAX call when a map marker is clicked.
 
-// "View project →" link: red, underline grows and arrow nudges on hover
 @mixin project-text-link {
 	position: relative;
 	display: flex;
@@ -54,9 +50,9 @@
 
 	&-map {
 		position: relative;
-		order: -1; // stacked: map first, tapping a marker updates the list below
+		isolation: isolate;
+		order: -1;
 
-		// Side by side from 1024px (the breakpoint view.js uses): list left, map right
 		@include media-up(lgx) {
 			order: 0;
 		}
@@ -274,5 +270,7 @@
 }
 
 @keyframes spin {
-	to { transform: translate(-50%, -50%) rotate(360deg); }
+	to {
+		transform: translate(-50%, -50%) rotate(360deg);
+	}
 }
