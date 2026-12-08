@@ -164,6 +164,12 @@ $_mq-epsilon: 0.02px !default;
 		content: counter(section, decimal-leading-zero) " — ";
 		color: $number-color;
 	}
+
+	// An empty label takes no number (display: none skips counter-increment),
+	// so the next label in the same section gets this section's number
+	&:empty {
+		display: none;
+	}
 }
 
 // Shared button type: Raleway bold, square corners, moderate tracking.

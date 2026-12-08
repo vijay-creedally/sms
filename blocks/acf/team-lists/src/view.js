@@ -6,10 +6,13 @@ import imagesLoaded from "imagesloaded/imagesloaded";
 
 document.addEventListener("DOMContentLoaded", () => {
     const grid = document.querySelector(".team__grid");
+
+    // No team members on this page: nothing to lay out
+    if (!grid) return;
+
     let msnry = null;
 
     function initMasonry() {
-        if (!grid) return;
 
         // Only activate Masonry on desktop
         if (window.innerWidth >= 992) {
@@ -47,22 +50,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Run Masonry after page load (required for Safari)
     window.addEventListener("load", () => {
-        console.log("Window loaded, initializing Masonry...");
         setTimeout(initMasonry, 500);
     });
 
     window.addEventListener("scroll", () => {
-        const rect = grid?.getBoundingClientRect();
-        console.log("Window scrolled, checking grid visibility...");
-        if(rect.top < window.innerHeight && rect.bottom > 0) {
-            console.log("Grid rect:", rect);
+        const rect = grid.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
             initMasonry();
         }
     });
 
     let resizeTimer;
     window.addEventListener("resize", () => {
-        console.log("Window resize, initializing Masonry...");
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(initMasonry, 300);
     });

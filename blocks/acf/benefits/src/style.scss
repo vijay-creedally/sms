@@ -15,7 +15,7 @@
 		padding: 7.5rem 0;
 	}
 
-	> .container {
+	>.container {
 		text-align: left;
 
 		@include media-up(xl) {
@@ -28,15 +28,17 @@
 		padding: 0;
 	}
 
-	// Two-column head: numbered label left, content right
 	& .acf-innerblocks-container {
 		position: relative;
 		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		@include two-column-head;
 	}
 
 	&__label {
 		@include section-label;
+		order: -1;
 		color: $text-primary !important;
 		margin-bottom: 1rem !important;
 
@@ -106,7 +108,7 @@
 			background: $red;
 		}
 
-		> a {
+		>a {
 			color: $red;
 			text-decoration: underline;
 			font-weight: 700;

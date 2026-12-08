@@ -44,17 +44,33 @@ const combineAnimations = (classes) => {
 	}, { initial: {}, animate: {} });
 };
 
+const isOnScreenAtLoad = (element) => element.getBoundingClientRect().top < window.innerHeight;
+
+const playIn = (element, animate) => {
+	gsap.to(element, {
+		...animate,
+		duration: 1,
+		ease: 'power2.out',
+	});
+};
+
 const createElementAnimation = (element) => {
 	const animationClasses = getAnimationClasses(element);
 	if (animationClasses.length === 0) return;
 
 	const combined = combineAnimations(animationClasses);
+	const onScreen = isOnScreenAtLoad(element);
 
 	// Set initial state
 	gsap.set(element, {
 		...combined.initial,
 		willChange: 'transform, opacity'
 	});
+
+	if (onScreen) {
+		playIn(element, combined.animate);
+		return;
+	}
 
 	// Create animation
 	gsap.to(element, {
@@ -78,6 +94,7 @@ const createStaggeredAnimations = (parent, elements) => {
 		const i = (index + 1);
 		const animationClasses = getAnimationClasses(element);
 		const combined = combineAnimations(animationClasses);
+		const onScreen = isOnScreenAtLoad(element);
 
 		// Add stagger offset to initial position
 		const initialState = {
@@ -88,6 +105,11 @@ const createStaggeredAnimations = (parent, elements) => {
 
 		// Set initial state
 		gsap.set(element, initialState);
+
+		if (onScreen) {
+			playIn(element, combined.animate);
+			return;
+		}
 
 		// Create animation
 		gsap.to(element, {

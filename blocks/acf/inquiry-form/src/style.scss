@@ -38,7 +38,6 @@
         padding: 5rem 1.25rem;
         border: 0.0625rem solid $stroke;
         background: rgba(2, 0, 7, 0.50);
-        box-shadow: 0 24px 34px 0 rgba(0, 0, 0, 0.93);
 
          @include media-up(lgx) {
             flex-direction: row;
@@ -58,8 +57,8 @@
     &__title {
         font-family: $font-raleway;
         text-transform: uppercase;
-        letter-spacing: 0.75rem;
-        font-weight: 600;
+        letter-spacing: 0.02em;
+        font-weight: 700;
         color: $white;
         line-height: 1.4;
         margin: 0;
@@ -69,9 +68,9 @@
     &__heading {
         font-family: $font-raleway;
         font-size: $subheading-font-size;
-        font-weight: 700;
+        font-weight: 400;
         line-height: 1.2;
-        letter-spacing: 0.0625rem;
+        letter-spacing: 0;
         color: $white;
         margin: 0;
         padding-bottom: 1.25rem;
@@ -80,10 +79,10 @@
     &__desc {
         color: $white;
         margin: 0;
-        font-weight: 300;
+        font-weight: 400;
         font-size: $h6-font-size;
         max-width: 27.9375rem;
-        letter-spacing: 0.125rem;
+        letter-spacing: 0;
         margin: 0;
         padding-bottom: 1.25rem;
     }
@@ -152,8 +151,8 @@
 
             &-icon {
                 padding: 0.625rem;
-                border-radius: 0.3125rem;
-                background: $red-6;
+                border-radius: 0;
+                background: $red;
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -203,7 +202,7 @@
         }
 
         & input {
-            border-radius: 0.3125rem !important;
+            border-radius: 0 !important;
             border: 0.125rem solid $stroke;
             background: rgba(2, 0, 7, 0.80) !important;
             padding: 0.75rem 1.25rem !important;
@@ -281,7 +280,7 @@
 
                 &:focus {
                     outline: none !important;
-                    border: 0.125rem solid $blue-5;
+                    border: 0.125rem solid $white; // visible focus on the dark form
                     box-shadow: none !important;
                 }
             }
@@ -301,7 +300,7 @@
             vertical-align: middle;
             padding: 1rem;
             overflow: hidden;
-            letter-spacing: 0.3125rem;
+            letter-spacing: 0.06em;
             font-size: $p-font-size;
             font-weight: 400;
             color: $white;
@@ -313,7 +312,6 @@
             transition: transform 0.3s ease-in-out, font-size 0.3s ease-in-out, color 0.3s ease-in-out;
 
               @include media-up(lgx) {
-                      letter-spacing: 0.4375rem;
                       top: 0;
                     }
 
@@ -376,7 +374,7 @@
 
                 &:focus {
                     outline: none !important;
-                    border: 0.125rem solid $blue-5;
+                    border: 0.125rem solid $white; // visible focus on the dark form
                     box-shadow: none !important;
                 }
             }
@@ -421,7 +419,7 @@
 
                 &:focus {
                   outline: none !important;
-                  border: 0.125rem solid $blue-5;
+                  border: 0.125rem solid $white; // visible focus on the dark form
                   box-shadow: none !important;
                   transform: translateY(-2px) scale(1.02) !important;
                 }
@@ -454,7 +452,7 @@
                     letter-spacing: 0.0625rem !important;
                     line-height: 1.4;
                     padding: 1.5rem 1.25rem 0.75rem 3.5rem !important;
-                    border-radius: 0.3125rem !important;
+                    border-radius: 0 !important;
                     background: rgba(2, 0, 7, 0.80) !important;
                     border-color: $stroke;
                     color: $white !important;
@@ -472,7 +470,7 @@
 
                 textarea:focus {
                     outline: none !important;
-                    border: 0.125rem solid $blue-5;
+                    border: 0.125rem solid $white; // visible focus on the dark form
                     box-shadow: none !important;
                 }
             }
@@ -486,15 +484,16 @@
                     overflow: hidden !important;
                     cursor: pointer !important;
                     color: $white !important;
-                    background: $red-6 !important;
+                    background: $red !important;
+                    box-shadow: none !important;
                     font-family: $font-raleway !important;
                     font-size: $p-font-size !important;
                     font-weight: 800 !important;
                     text-transform: uppercase !important;
-                    letter-spacing: 0.4rem !important;
+                    letter-spacing: 0.1em !important;
                     padding: 0.75rem 2.5rem !important;
                     line-height: 1.5 !important;
-                    border-radius: 0.3125rem !important;
+                    border-radius: 0 !important;
                     border: none !important;
                     transition: all 0.8s ease !important;
                     z-index: 0 !important;
@@ -507,26 +506,9 @@
                         border: none !important;
                     }
 
-                    &::after {
-                        content: "" !important;
-                        position: absolute !important;
-                        top: 0 !important;
-                        left: -3.75rem !important;
-                        height: 100% !important;
-                        width: 0 !important;
-                        background: darken($red-6, 10%) !important;
-                        transform: skew(-60deg) !important;
-                        transition: width 1.5s ease-in-out !important;
-                        z-index: -1 !important;
-                    }
-
                     &:hover {
                         color: $white !important;
-                        box-shadow: 0 0.25rem 1.5rem rgba(255, 85, 94, 0.40) !important;
-
-                        &::after {
-                            width: 250% !important;
-                        }
+                        background: $red-hover !important;
                     }
                 }
             }
@@ -541,7 +523,7 @@
 
         .ginput_container input:focus {
             outline: none !important;
-            border: 0.125rem solid $blue-5;
+            border: 0.125rem solid $white; // visible focus on the dark form
         }
 
 
