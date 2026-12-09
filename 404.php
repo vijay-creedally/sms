@@ -14,8 +14,8 @@
 			$button_url = !empty( $options['button_url'] ) ? esc_url($options['button_url']) : home_url();
 
 			$block_content = '<!-- wp:sms/hero-block-secondary {"name":"sms/hero-block-secondary","data":{"background_cover":'.$cover_image.',"_background_cover":"field_a640738f","is_overlay":"1","_is_overlay":"field_23ca7c3c"},"mode":"preview"} -->
-			<!-- wp:heading {"level":1,"className":"hero-secondary__title ani-fade ani-top"} -->
-			<h1 class="wp-block-heading hero-secondary__title ani-fade ani-top">'.$page_title.'</h1>
+			<!-- wp:heading {"level":1,"className":"hero-secondary__title"} -->
+			<h1 class="wp-block-heading hero-secondary__title">'.$page_title.'</h1>
 			<!-- /wp:heading -->
 			<!-- /wp:sms/hero-block-secondary -->
 
