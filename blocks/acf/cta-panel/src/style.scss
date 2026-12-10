@@ -134,11 +134,11 @@
     }
 
     &__label {
-        font-weight: 700;
+        font-weight: 400;
         font-family: $font-raleway;
         color: $white;
         font-size: $Sub-Heading-two;
-        letter-spacing: 0.0625rem;
+        letter-spacing: normal;
         line-height: 1.5625rem;
     }
 

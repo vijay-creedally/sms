@@ -49,53 +49,69 @@
 
 // Base typography settings
 body {
-    font-family: $font-roboto;
-    font-size: $fontsize-base;
-    line-height: $line-height-base;
-    color: $text-primary;
-    --bs-body-color: #{$text-primary};
-    counter-reset: section; // drives the numbered section labels
+	font-family: $font-roboto;
+	font-size: $fontsize-base;
+	line-height: $line-height-base;
+	color: $text-primary;
+	--bs-body-color: #{$text-primary};
+	counter-reset: section; // drives the numbered section labels
 }
 
 // Headings
-h1, h2, h3, h4, h5, h6 {
-    font-family: $font-raleway;
-    line-height: $line-height-heading;
-    margin-bottom: $headings-margin-bottom;
-    font-weight: 600;
-    color: $navy;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: $font-raleway;
+	line-height: $line-height-heading;
+	margin-bottom: $headings-margin-bottom;
+	font-weight: 600;
+	color: $navy;
 }
 
-h1 { font-size: $h1-font-size; }
-h2 { font-size: $h2-font-size; }
-h3 { font-size: $h3-font-size; }
-h4 { font-size: $h4-font-size; }
-h5 { font-size: $h5-font-size; }
-h6 { font-size: $h6-font-size; }
+h1 {
+	font-size: $h1-font-size;
+}
+
+h2 {
+	font-size: $h2-font-size;
+}
+
+h3 {
+	font-size: $h3-font-size;
+}
+
+h4 {
+	font-size: $h4-font-size;
+}
+
+h5 {
+	font-size: $h5-font-size;
+}
+
+h6 {
+	font-size: $h6-font-size;
+}
 
 // Paragraphs
 p,
 li {
-    letter-spacing: 0;
+	letter-spacing: 0;
 }
 
 p {
-    font-size: $p-font-size;
-    margin-bottom: $paragraph-margin-bottom;
-    
-    &.lead {
-        font-size: $p-font-size-lg;
-        line-height: 1.6;
-    }
-    
-    &.small {
-        font-size: $p-font-size-sm;
-        line-height: 1.4;
-    }
-}
+	font-size: $p-font-size;
+	margin-bottom: $paragraph-margin-bottom;
 
+	&.lead {
+		font-size: $p-font-size-lg;
+		line-height: 1.6;
+	}
 
-// Highlighted words: plain text, no multi-colour marks
-mark.has-inline-color {
-    color: inherit !important;
+	&.small {
+		font-size: $p-font-size-sm;
+		line-height: 1.4;
+	}
 }
